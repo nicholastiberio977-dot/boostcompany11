@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Boost Company - Growth Solutions. Alavanque os resultados da sua empresa com nossas estratégias de crescimento.">
+    <title>Boost Company | Growth Solutions</title>
+    
+    <!-- CSS -->
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700;800&display=swap');
+
+:root {
+  /* Colors */
+  --bg-primary: #050505;
+  --bg-secondary: #111111;
+  --bg-tertiary: #1a1a1a;
+  
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  
+  --gold-primary: #d4af37;
+  --gold-light: #f3e5ab;
+  --gold-dark: #aa8623;
+  --gold-gradient: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa8623 100%);
+  
+  /* Fonts */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  
+  /* Spacing */
+  --section-padding: 100px 0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1.5rem;
+  background: var(--text-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.highlight {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+p {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 32px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.125rem;
+  text-decoration: none;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--gold-gradient);
+  color: var(--bg-primary);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--gold-primary);
+  border: 1px solid var(--gold-primary);
+}
+
+.btn-secondary:hover {
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.btn-whatsapp {
+  background: #25D366;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-2px);
+  background: #1ebc5a;
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+}
+
+.floating-whatsapp {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: #25d366;
+  color: #FFF;
+  border-radius: 50px;
+  text-align: center;
+  font-size: 35px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.floating-whatsapp:hover {
+  transform: scale(1.1);
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 0;
+  z-index: 1000;
+  background: rgba(5, 5, 5, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--gold-primary);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo span {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--gold-primary);
+}
+
+.menu-toggle {
+  display: none;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+  padding: 160px 0 100px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  width: 500px;
+  height: 500px;
+  background: var(--gold-primary);
+  border-radius: 50%;
+  filter: blur(150px);
+  opacity: 0.15;
+  z-index: -1;
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-subtitle {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--gold-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* Problem Section */
+.problem-section {
+  background: var(--bg-secondary);
+  padding: var(--section-padding);
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.problem-card {
+  background: var(--bg-primary);
+  padding: 40px 32px;
+  border-radius: 16px;
+  border-top: 3px solid #ff4d4d;
+}
+
+.problem-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+  color: #ff4d4d;
+}
+
+.problem-card p {
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Stats Section */
+.stats {
+  padding: 60px 0;
+  background: var(--bg-primary);
+  border-top: 1px solid rgba(212, 175, 55, 0.1);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  text-align: center;
+}
+
+.stat-item h3 {
+  font-size: 2.5rem;
+  color: var(--gold-primary);
+  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.stat-item p {
+  font-size: 1rem;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Features Section */
+.features {
+  padding: var(--section-padding);
+  background: var(--bg-secondary);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 60px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.feature-card {
+  background: var(--bg-primary);
+  padding: 40px 32px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(212, 175, 55, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.feature-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(212, 175, 55, 0.1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-primary);
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.feature-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+/* Process Section (Como Funciona) */
+.process-section {
+  padding: var(--section-padding);
+  background: var(--bg-primary);
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 50px;
+}
+
+.process-step {
+  text-align: center;
+  position: relative;
+}
+
+.process-step::after {
+  content: '';
+  position: absolute;
+  top: 25px;
+  right: -50%;
+  width: 100%;
+  height: 2px;
+  background: dashed 2px rgba(212, 175, 55, 0.3);
+  z-index: 0;
+}
+
+.process-step:last-child::after {
+  display: none;
+}
+
+.step-number {
+  width: 50px;
+  height: 50px;
+  background: var(--gold-gradient);
+  color: var(--bg-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 auto 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.process-step h3 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.process-step p {
+  font-size: 0.95rem;
+}
+
+/* Testimonials */
+.testimonials {
+  padding: var(--section-padding);
+  background: var(--bg-secondary);
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-top: 50px;
+}
+
+.testimonial-card {
+  background: var(--bg-primary);
+  padding: 40px;
+  border-radius: 16px;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.quote-icon {
+  font-size: 3rem;
+  color: rgba(212, 175, 55, 0.1);
+  position: absolute;
+  top: 20px;
+  right: 30px;
+}
+
+.client-info {
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.client-info h4 {
+  font-size: 1.1rem;
+  margin: 0;
+  color: var(--gold-primary);
+}
+
+.client-info span {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* CTA Section */
+.cta-section {
+  padding: 120px 0;
+  position: relative;
+  background: var(--bg-primary);
+  text-align: center;
+}
+
+.cta-content {
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 400px;
+  height: 400px;
+  background: var(--gold-primary);
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.1;
+}
+
+/* Footer */
+footer {
+  background: var(--bg-secondary);
+  padding: 60px 0 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+.footer-col h4 {
+  font-size: 1.25rem;
+  margin-bottom: 24px;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 12px;
+}
+
+.footer-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: var(--gold-primary);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  h1 { font-size: 2.8rem; }
+  .stats-grid, .features-grid, .problem-grid, .testimonial-grid, .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+  .process-step::after { display: none; }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--bg-secondary);
+    flex-direction: column;
+    padding: 24px;
+    gap: 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: none;
+  }
+  .nav-links.active { display: flex; }
+  .menu-toggle { display: block; }
+  h1 { font-size: 2.2rem; }
+  .hero-buttons { flex-direction: column; }
+  .features-grid, .stats-grid, .problem-grid, .process-grid, .testimonial-grid, .footer-grid, .benefits-grid { grid-template-columns: 1fr !important; }
+  .floating-whatsapp { width: 50px; height: 50px; font-size: 28px; bottom: 20px; right: 20px; }
+}
+    </style>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navegação -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                BOOST
+                <span>COMPANY</span>
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#problema">O Problema</a></li>
+                <li><a href="#solucoes">Soluções</a></li>
+                <li><a href="#metodologia">Como Funciona</a></li>
+                <li><a href="#depoimentos">Resultados</a></li>
+                <li><a href="https://wa.me/5514991693168" target="_blank" class="btn btn-whatsapp" style="padding: 10px 24px; font-size: 0.9rem;"><i class="fab fa-whatsapp"></i> Fale Conosco</a></li>
+            </ul>
+
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content reveal">
+                <span class="hero-subtitle">Consultoria Estratégica para Empresas que Querem Crescer</span>
+                <h1>Sua Empresa Está Faturando Abaixo do que Poderia? Nós <span class="highlight">Destravamos o Crescimento</span></h1>
+                <p>Identificamos os gargalos ocultos na sua operação e implementamos estratégias comprovadas de growth hacking para você vender mais, gastar menos e escalar com previsibilidade.</p>
+                
+                <div class="hero-buttons">
+                    <a href="https://wa.me/5514991693168" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Agendar Diagnóstico Gratuito</a>
+                    <a href="https://wa.me/5514991693168" target="_blank" class="btn btn-secondary"><i class="fas fa-headset"></i> Falar com um Consultor</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problema Section -->
+    <section id="problema" class="problem-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="hero-subtitle">Reconhece este cenário?</span>
+                <h2>O Custo da <span class="highlight">Estagnação</span></h2>
+                <p>Muitas empresas chegam a um teto de crescimento porque continuam usando as mesmas estratégias que funcionavam no passado.</p>
+            </div>
+            
+            <div class="problem-grid">
+                <div class="problem-card reveal">
+                    <h3><i class="fas fa-exclamation-circle"></i> Custos Crescentes</h3>
+                    <p>O Custo de Aquisição de Clientes (CAC) só aumenta e o marketing não traz mais o mesmo retorno de antes.</p>
+                </div>
+                <div class="problem-card reveal" style="transition-delay: 0.1s;">
+                    <h3><i class="fas fa-times-circle"></i> Falta de Previsibilidade</h3>
+                    <p>Você não tem certeza de quantos clientes vão fechar negócio no próximo mês. Tudo depende de indicação ou sorte.</p>
+                </div>
+                <div class="problem-card reveal" style="transition-delay: 0.2s;">
+                    <h3><i class="fas fa-minus-circle"></i> Margens Apertadas</h3>
+                    <p>Você vende, mas no final do mês não vê a cor do dinheiro porque a operação está ineficiente e sem otimização de conversão.</p>
+                </div>
+                <div class="problem-card reveal" style="transition-delay: 0.3s;">
+                    <h3><i class="fas fa-user-clock"></i> Dependência do Dono</h3>
+                    <p>A empresa só funciona quando você está presente. Se você para, tudo para. Não existe um processo que rode sozinho sem a sua supervisão.</p>
+                </div>
+                <div class="problem-card reveal" style="transition-delay: 0.4s;">
+                    <h3><i class="fas fa-money-bill-wave"></i> Dinheiro Jogado em Anúncios</h3>
+                    <p>Você investe em tráfego pago mas não sabe se está dando retorno real. Sem um funil otimizado, cada clique é dinheiro que evapora.</p>
+                </div>
+                <div class="problem-card reveal" style="transition-delay: 0.5s;">
+                    <h3><i class="fas fa-ghost"></i> Presença Digital Fraca</h3>
+                    <p>Seus concorrentes aparecem no Google e nas redes, mas sua empresa é invisível online. Quem não é visto, não é lembrado — e não vende.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Indicadores/Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item reveal">
+                    <h3><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="3" width="4" height="18"></rect><rect x="10" y="8" width="4" height="13"></rect><rect x="2" y="13" width="4" height="8"></rect></svg></h3>
+                    <p>Estratégias Comprovadas</p>
+                </div>
+                <div class="stat-item reveal" style="transition-delay: 0.1s;">
+                    <h3><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></h3>
+                    <p>Parceria Estratégica</p>
+                </div>
+                <div class="stat-item reveal" style="transition-delay: 0.2s;">
+                    <h3><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></h3>
+                    <p>Foco em Excelência</p>
+                </div>
+                <div class="stat-item reveal" style="transition-delay: 0.3s;">
+                    <h3><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></h3>
+                    <p>Crescimento Sustentável</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios/Features -->
+    <section id="solucoes" class="features">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="hero-subtitle">Nossa Entrega</span>
+                <h2>Soluções Focadas em <span class="highlight">Conversão</span></h2>
+                <p>Não vendemos apenas ideias. Implementamos processos validados por dados para construir a máquina de vendas da sua empresa.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                    </div>
+                    <h3>Estratégia Baseada em Dados</h3>
+                    <p>Tomamos decisões fundamentadas em métricas reais da sua operação, identificando gargalos e oportunidades de expansão ocultas.</p>
+                </div>
+
+                <div class="feature-card reveal" style="transition-delay: 0.1s;">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                    </div>
+                    <h3>Máquina de Aquisição</h3>
+                    <p>Estruturamos canais de tração previsíveis, reduzindo o Custo de Aquisição de Clientes (CAC) e maximizando o Lifetime Value (LTV).</p>
+                </div>
+
+                <div class="feature-card reveal" style="transition-delay: 0.2s;">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>
+                    </div>
+                    <h3>Otimização de Conversão (CRO)</h3>
+                    <p>Melhoramos cada etapa do seu funil de vendas. Mais do que atrair tráfego, nós fazemos com que seus visitantes se tornem clientes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Processo Section (Como Funciona) -->
+    <section id="metodologia" class="process-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="hero-subtitle">Como Funciona</span>
+                <h2>Nossa Metodologia de <span class="highlight">Aceleração</span></h2>
+                <p>Um passo a passo validado para destravar o seu crescimento de forma consistente e segura.</p>
+            </div>
+            
+            <div class="process-grid">
+                <div class="process-step reveal">
+                    <div class="step-number">1</div>
+                    <h3>Diagnóstico Profundo</h3>
+                    <p>Mapeamos toda a sua operação atual, do marketing a vendas, encontrando os pontos cegos onde o dinheiro está escapando.</p>
+                </div>
+                <div class="process-step reveal" style="transition-delay: 0.1s;">
+                    <div class="step-number">2</div>
+                    <h3>Planejamento de Growth</h3>
+                    <p>Desenhamos o funil perfeito e os canais de tração exatos para o seu momento de mercado e perfil de cliente ideal.</p>
+                </div>
+                <div class="process-step reveal" style="transition-delay: 0.2s;">
+                    <div class="step-number">3</div>
+                    <h3>Implementação Ágil</h3>
+                    <p>Colocamos a máquina para rodar. Ajustamos campanhas, otimizamos conversão e treinamos processos na linha de frente.</p>
+                </div>
+                <div class="process-step reveal" style="transition-delay: 0.3s;">
+                    <div class="step-number">4</div>
+                    <h3>Escala de Resultados</h3>
+                    <p>Com as métricas em mãos, injetamos capital onde o Retorno (ROI) está validado para escalar suas vendas com segurança.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios Claros -->
+    <section id="beneficios" class="benefits-section" style="padding: 100px 0; background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="hero-subtitle">O que você ganha</span>
+                <h2>Benefícios Claros e <span class="highlight">Diretos</span></h2>
+                <p>Sem enrolação. Veja exatamente o que a Boost Company entrega para o seu negócio.</p>
+            </div>
+            
+            <div class="benefits-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px;">
+                <div class="reveal" style="display: flex; align-items: flex-start; gap: 16px; background: var(--bg-primary); padding: 28px; border-radius: 12px; border-left: 3px solid var(--gold-primary);">
+                    <i class="fas fa-check-circle" style="color: var(--gold-primary); font-size: 1.5rem; margin-top: 2px; flex-shrink: 0;"></i>
+                    <div>
+                        <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Redução do Custo por Cliente</h3>
+                        <p style="margin: 0; font-size: 0.95rem;">Otimizamos seus canais de aquisição para você pagar menos por cada novo cliente conquistado.</p>
+                    </div>
+                </div>
+                <div class="reveal" style="display: flex; align-items: flex-start; gap: 16px; background: var(--bg-primary); padding: 28px; border-radius: 12px; border-left: 3px solid var(--gold-primary);">
+                    <i class="fas fa-check-circle" style="color: var(--gold-primary); font-size: 1.5rem; margin-top: 2px; flex-shrink: 0;"></i>
+                    <div>
+                        <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Previsibilidade de Receita</h3>
+                        <p style="margin: 0; font-size: 0.95rem;">Construímos um funil que gera demanda constante, para você saber quanto vai faturar no próximo mês.</p>
+                    </div>
+                </div>
+                <div class="reveal" style="display: flex; align-items: flex-start; gap: 16px; background: var(--bg-primary); padding: 28px; border-radius: 12px; border-left: 3px solid var(--gold-primary);">
+                    <i class="fas fa-check-circle" style="color: var(--gold-primary); font-size: 1.5rem; margin-top: 2px; flex-shrink: 0;"></i>
+                    <div>
+                        <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Mais Vendas com Menos Esforço</h3>
+                        <p style="margin: 0; font-size: 0.95rem;">Automatizamos processos e eliminamos tarefas manuais para sua equipe focar no que realmente importa: fechar negócios.</p>
+                    </div>
+                </div>
+                <div class="reveal" style="display: flex; align-items: flex-start; gap: 16px; background: var(--bg-primary); padding: 28px; border-radius: 12px; border-left: 3px solid var(--gold-primary);">
+                    <i class="fas fa-check-circle" style="color: var(--gold-primary); font-size: 1.5rem; margin-top: 2px; flex-shrink: 0;"></i>
+                    <div>
+                        <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Posicionamento de Autoridade</h3>
+                        <p style="margin: 0; font-size: 0.95rem;">Sua empresa passa a ser reconhecida como referência no seu mercado, atraindo clientes melhores e maiores.</p>
+                    </div>
+                </div>
+                <div class="reveal" style="display: flex; align-items: flex-start; gap: 16px; background: var(--bg-primary); padding: 28px; border-radius: 12px; border-left: 3px solid var(--gold-primary);">
+                    <i class="fas fa-check-circle" style="color: var(--gold-primary); font-size: 1.5rem; margin-top: 2px; flex-shrink: 0;"></i>
+                    <div>
+                        <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Decisões Baseadas em Dados</h3>
+                        <p style="margin: 0; font-size: 0.95rem;">Chega de achismo. Você terá dashboards e métricas claras para tomar decisões inteligentes todo dia.</p>
+                    </div>
+                </div>
+                <div class="reveal" style="display: flex; align-items: flex-start; gap: 16px; background: var(--bg-primary); padding: 28px; border-radius: 12px; border-left: 3px solid var(--gold-primary);">
+                    <i class="fas fa-check-circle" style="color: var(--gold-primary); font-size: 1.5rem; margin-top: 2px; flex-shrink: 0;"></i>
+                    <div>
+                        <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Empresa que Funciona sem Você</h3>
+                        <p style="margin: 0; font-size: 0.95rem;">Criamos processos e sistemas que rodam sozinhos, libertando o empresário da operação do dia a dia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos Section -->
+    <section id="depoimentos" class="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="hero-subtitle">Cases de Sucesso</span>
+                <h2>Quem Confia na <span class="highlight">Boost</span></h2>
+            </div>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card reveal">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <p>"A Boost Company transformou nossa visão de mercado. Antes dependíamos de indicações, hoje temos uma máquina de aquisição previsível que dobrou nosso faturamento em apenas 6 meses de consultoria."</p>
+                    <div class="client-info">
+                        <div>
+                            <h4>Sócio-Diretor</h4>
+                            <span>Empresa de Tecnologia B2B</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card reveal" style="transition-delay: 0.1s;">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <p>"Finalmente conseguimos entender nossos gargalos. A otimização de conversão que eles implementaram no nosso funil comercial reduziu nosso CAC pela metade e aumentou as margens de lucro."</p>
+                    <div class="client-info">
+                        <div>
+                            <h4>CEO</h4>
+                            <span>Clínica de Estética Avançada</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card reveal" style="transition-delay: 0.2s;">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <p>"Eu estava perdido, investindo em tudo e sem resultado. A Boost mapeou onde eu estava errando e em 3 meses minha empresa saiu do vermelho. Hoje tenho clareza total dos números e sei exatamente onde investir."</p>
+                    <div class="client-info">
+                        <div>
+                            <h4>Empresário</h4>
+                            <span>E-commerce de Moda Masculina</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card reveal" style="transition-delay: 0.3s;">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <p>"A consultoria da Boost foi o divisor de águas do meu negócio. Eles não vendem fórmula mágica — entregam processo, método e acompanhamento de verdade. Recomendo de olhos fechados."</p>
+                    <div class="client-info">
+                        <div>
+                            <h4>Fundadora</h4>
+                            <span>Agência de Marketing Digital</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contato" class="cta-section">
+        <div class="container">
+            <div class="cta-content reveal">
+                <h2>Pronto para dominar o seu mercado?</h2>
+                <p style="margin-bottom: 1rem;">Junte-se às empresas que já estão alavancando seus resultados com a Boost Company. Fale com um de nossos especialistas hoje mesmo e agende uma reunião estratégica.</p>
+                <p style="margin-bottom: 2rem; color: var(--gold-primary); font-weight: 600;"><i class="fas fa-gift"></i> Primeira consulta 100% gratuita e sem compromisso.</p>
+                <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                    <a href="https://wa.me/5514991693168" target="_blank" class="btn btn-whatsapp" style="font-size: 1.25rem; padding: 20px 40px;">
+                        <i class="fab fa-whatsapp"></i> Agendar Diagnóstico Gratuito
+                    </a>
+                    <a href="https://wa.me/5514991693168" target="_blank" class="btn btn-primary" style="font-size: 1.25rem; padding: 20px 40px;">
+                        <i class="fas fa-headset"></i> Falar com um Consultor
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo" style="margin-bottom: 20px;">
+                        BOOST
+                        <span>COMPANY</span>
+                    </a>
+                    <p style="font-size: 0.9rem; max-width: 300px;">Growth Solutions para empresas exigentes. Nossa missão é escalar o seu negócio com previsibilidade e inteligência.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#problema">O Problema</a></li>
+                        <li><a href="#solucoes">Soluções</a></li>
+                        <li><a href="#metodologia">Como Funciona</a></li>
+                        <li><a href="#depoimentos">Depoimentos</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contato</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:contatoboostcompany@gmail.com"><i class="fas fa-envelope"></i> contatoboostcompany@gmail.com</a></li>
+                        <li><a href="https://wa.me/5514991693168" target="_blank"><i class="fab fa-whatsapp"></i> (14) 99169-3168</a></li>
+                        <li><a href="https://www.instagram.com/boostcompany__/" target="_blank"><i class="fab fa-instagram"></i> @boostcompany__</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Boost Company - Growth Solutions. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5514991693168" class="floating-whatsapp" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        const icon = menuToggle.querySelector('i');
+        if (navLinks.classList.contains('active')) {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+        } else {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
+    });
+
+    // Close menu when a link is clicked
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            const icon = menuToggle.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        });
+    });
+
+    // Animações são controladas puramente por CSS para compatibilidade.
+
+    // Navbar style change on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.style.background = 'rgba(5, 5, 5, 0.95)';
+            navbar.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.5)';
+        } else {
+            navbar.style.background = 'rgba(5, 5, 5, 0.8)';
+            navbar.style.boxShadow = 'none';
+        }
+    });
+});
+    </script>
+</body>
+</html>
